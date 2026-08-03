@@ -1,0 +1,29 @@
+services:
+  app:
+    build:
+      context: .
+    container_name: task-manager-app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      SERVER_PORT: 8080
+      TASK_MANAGER_DATASOURCE_URL: jdbc:postgresql://db:5432/task_management_db
+      TASK_MANAGER_DATASOURCE_USERNAME: postgres
+      TASK_MANAGER_DATASOURCE_PASSWORD: password
+
+  db:
+    image: postgres:16
+    container_name: task-manager-db
+    ports:
+      - "5555:5432"
+    environment:
+      POSTGRES_DB: task_management_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
