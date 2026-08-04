@@ -28,7 +28,7 @@ public class TaskController {
 
   @GetMapping
   public List<TaskDto> findTasks() {
-    return taskService.findTasks();
+    return taskService.findAll();
   }
 
   @GetMapping("/{id}")

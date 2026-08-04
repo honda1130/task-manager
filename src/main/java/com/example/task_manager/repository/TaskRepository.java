@@ -1,8 +1,7 @@
 package com.example.task_manager.repository;
 
-import com.example.task_manager.Entity.Task;
+import com.example.task_manager.entity.Task;
 import com.example.task_manager.dao.TaskDao;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;

@@ -1,9 +1,9 @@
 package com.example.task_manager.service;
 
-import com.example.task_manager.Entity.Task;
 import com.example.task_manager.dto.TaskCreateRequest;
 import com.example.task_manager.dto.TaskDto;
 import com.example.task_manager.dto.TaskUpdateRequest;
+import com.example.task_manager.entity.Task;
 import com.example.task_manager.exception.ResourceNotFoundException;
 import com.example.task_manager.repository.TaskRepository;
 import java.util.List;
@@ -18,7 +18,7 @@ public class TaskService {
   private final TaskRepository taskRepository;
 
   @Transactional(readOnly = true)
-  public List<TaskDto> findTasks() {
+  public List<TaskDto> findAll() {
     return taskRepository.findAll().stream()
         .map(TaskDto::from)
         .toList();
@@ -45,7 +45,7 @@ public class TaskService {
 
   @Transactional
   public void delete(Long id) {
-    Task task = findTaskById(id);
+    findTaskById(id);
     taskRepository.deleteById(id);
   }
 

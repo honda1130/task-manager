@@ -1,6 +1,6 @@
 package com.example.task_manager.exception;
 
-import com.example.task_manager.Entity.TaskStatus;
+import com.example.task_manager.entity.TaskStatus;
 import com.example.task_manager.dto.ErrorDetail;
 import com.example.task_manager.dto.ErrorResponse;
 import java.util.List;

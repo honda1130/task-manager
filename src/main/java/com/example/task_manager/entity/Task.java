@@ -1,4 +1,4 @@
-package com.example.task_manager.Entity;
+package com.example.task_manager.entity;
 
 import java.time.LocalDateTime;
 import org.springframework.data.annotation.Id;
@@ -15,7 +15,7 @@ public record Task(
 
   public static Task create(String content, TaskStatus status) {
     LocalDateTime now = LocalDateTime.now();
-    return new Task(null, content, status, now, now);
+    return new Task(null, content, status, LocalDateTime.now(), LocalDateTime.now());
   }
 
   public Task update(String content, TaskStatus status) {

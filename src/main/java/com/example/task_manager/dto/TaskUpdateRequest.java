@@ -1,6 +1,6 @@
 package com.example.task_manager.dto;
 
-import com.example.task_manager.Entity.TaskStatus;
+import com.example.task_manager.entity.TaskStatus;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
