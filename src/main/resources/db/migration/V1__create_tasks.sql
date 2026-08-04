@@ -1,0 +1,8 @@
+CREATE TABLE tasks
+(
+    id         BIGSERIAL PRIMARY KEY,
+    content    TEXT        NOT NULL,
+    status     VARCHAR(20) NOT NULL,
+    created_at TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
